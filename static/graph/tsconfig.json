@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "module": "preserve", "moduleResolution": "bundler", "jsx": "react-jsx", "strict": true,
+    "noUncheckedIndexedAccess": true, "skipLibCheck": true, "noEmit": true, "types": ["node"],
+    "allowImportingTsExtensions": true, "verbatimModuleSyntax": true, "baseUrl": "."
+  },
+  "include": ["src", "../../src/ui/graph-model.ts", "../../src/ui/blast-model.ts", "../../src/ui/view-model.ts",
+    "../../src/ui/home-model.ts", "../../src/contract/graph.ts", "../../src/contract/dashboard.ts"]
+}

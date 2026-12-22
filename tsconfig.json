@@ -1,0 +1,18 @@
+{
+  "//": "Used by npm run typecheck (with --noEmit) and by the Forge bundler's ts-loader, which needs emitted output, so noEmit must stay off here. src/ imports are extensionless so webpack can resolve them; tests keep .ts imports (Node type stripping), which allowImportingTsExtensions permits only alongside rewriteRelativeImportExtensions when emitting. Do not run plain tsc -p: without --noEmit it writes .js files next to the sources. skipLibCheck: @forge/react ships .d.ts files that reference packages it does not install.",
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "test/**/*.ts"]
+}

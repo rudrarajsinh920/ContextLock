@@ -1,0 +1,17 @@
+node_modules/
+dist/
+out/
+.env
+.env.*
+*.log
+spikes/**/build/
+
+# Custom UI bundles (built from static/*/src; node_modules is ignored above)
+static/**/build/
+static/**/build-demo/
+
+# Local design research, internal instructions and editor state
+website/design/
+website/AGENTS.md
+.claude/
+.vercel/

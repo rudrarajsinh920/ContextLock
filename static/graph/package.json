@@ -1,0 +1,21 @@
+{
+  "name": "contextlock-graph-frame",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "scripts": {
+    "build": "vite build",
+    "build:demo": "vite build --mode demo",
+    "typecheck": "node ../../node_modules/typescript/bin/tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@forge/bridge": "7.4.0",
+    "@xyflow/react": "13.1.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.2"
+  }
+}

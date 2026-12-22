@@ -1,0 +1,84 @@
+/* Blast Radius preview. Same tokens and vocabulary as the rest of the app: one teal accent for selection and action, status
+   colours for meaning only, hairline borders, radii 4/6/8, no gradients, no shadows at rest and no motion of its own. */
+.btn.primary { border-color: var(--cl-accent); background: var(--cl-accent-bg); color: var(--cl-accent); font-weight: 600; }
+.btn.primary:hover { background: var(--cl-accent-bg); filter: brightness(.97); }
+.block { display: block; }
+
+.blast { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.blast-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 12px; }
+.blast-head > :first-child { margin-right: auto; min-width: 0; }
+.blast-head h2 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
+.blast-head h2:focus { outline: none; }
+.blast-head p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.blast-head .seg { margin-left: 0; }
+
+.disclosure { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 12px; border: 1px solid var(--cl-border); border-radius: 6px; background: var(--cl-info-bg); font-weight: 500; }
+.disclosure svg { flex: none; color: var(--cl-info); }
+.blast .notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; border: 1px solid var(--cl-warning-bd); border-radius: 6px; }
+.blast .notice p { margin: 0; }
+
+/* The four counts share one frame and are not added: they overlap on purpose. */
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border: 1px solid var(--cl-border); border-radius: 8px; background: var(--cl-raised); overflow: hidden; }
+.metrics li { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 14px 16px; border-left: 1px solid var(--cl-border); }
+.metrics li:first-child { border-left: 0; }
+.metrics strong { font-size: 28px; line-height: 32px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.metrics .tone-warning strong { color: var(--cl-warning); }
+.metrics .tone-neutral strong { color: var(--cl-subtle); }
+.breakdown { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.phase { margin: 0; font-weight: 500; }
+
+.blast-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: start; }
+.panel { min-width: 0; padding: 16px 20px 20px; border: 1px solid var(--cl-border); border-radius: 8px; background: var(--cl-raised); }
+.panel > h2 { margin: 0 0 8px; font-size: 15px; line-height: 20px; font-weight: 600; }
+.panel p { margin: 6px 0; }
+
+.facts { display: grid; gap: 6px; margin: 8px 0 4px; }
+.facts > div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 12px; }
+.facts dt { color: var(--cl-subtle); } .facts dd { margin: 0; overflow-wrap: anywhere; }
+.sub { margin: 10px 0 2px; font-size: 12px; font-weight: 600; color: var(--cl-subtle); }
+
+.evidence { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--cl-border); border-radius: 6px; background: var(--cl-bg); }
+.evidence.current { border-color: var(--cl-accent); }
+.evidence h3 { margin: 0 0 4px; font-size: 13px; line-height: 18px; font-weight: 600; }
+.evidence .excerpt { margin: 6px 0; }
+.applies { margin: 0; padding: 0; list-style: none; }
+.applies li { padding: 4px 0; overflow-wrap: anywhere; }
+
+.issues { margin: 0; padding: 0; list-style: none; }
+.issue-row { padding: 14px 0; border-top: 1px solid var(--cl-border); }
+.issue-row:first-child { padding-top: 4px; border-top: 0; }
+.issue-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.issue-head h3 { display: flex; align-items: baseline; gap: 10px; min-width: 0; margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; }
+.issue-sum { min-width: 0; overflow-wrap: anywhere; }
+.panel .issue-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 6px 0 4px; }
+.issue-row h4 { margin: 12px 0 4px; font-size: 12px; font-weight: 600; color: var(--cl-subtle); }
+.alist { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.arow { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 8px 10px; border: 1px solid var(--cl-border); border-radius: 6px; background: var(--cl-bg); text-align: left; cursor: pointer; transition: background-color 120ms ease, border-color 120ms ease; }
+.arow:hover { background: var(--cl-neutral-bg); }
+.arow.selected { border-color: var(--cl-accent); background: var(--cl-accent-bg); }
+.arow.old { border-style: dashed; }
+.arow-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+.arow-text { font-weight: 500; overflow-wrap: anywhere; }
+.issue-head .link[aria-pressed='true'] { text-decoration: underline; }
+
+/* Graph mode */
+.blast-graph { position: relative; height: 520px; border: 1px solid var(--cl-border); border-radius: 8px; overflow: hidden; background: var(--cl-sunken); }
+.legend-line { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
+.legend-line span { display: inline-flex; align-items: center; gap: 6px; }
+.sw.hist { border-top: 2px dashed var(--cl-subtlest); }
+.react-flow__edge.historical path.react-flow__edge-path { stroke: var(--cl-subtlest); stroke-dasharray: 10 5; opacity: .85; }
+.node.source.chosen { border-color: var(--cl-accent); } .node.source.chosen::before { width: 5px; background: var(--cl-accent); }
+.node.source.chosen .eyebrow > :first-child { color: var(--cl-accent); font-weight: 600; }
+
+@media (max-width: 1024px) { .blast-body { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metrics li:nth-child(odd) { border-left: 0; } .metrics li:nth-child(n + 3) { border-top: 1px solid var(--cl-border); }
+  .blast-graph { height: 440px; }
+}
+@media (max-width: 560px) {
+  .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .panel { padding: 14px; }
+  .issue-head h3 { flex-direction: column; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .arow { transition: none; } }
